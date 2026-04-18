@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link href="./style.css" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .second1 {
+        color: #a84c4c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="body">
+      <h1 style="color: blueviolet">Lorem, ipsum.</h1>
+      <h1 class="second1">Temporibus, libero.</h1>
+      <h1 class="second2">Assumenda, officia?</h1>
+      <table>
+        <thead></thead>
+      </table>
+      <video>
+        <source src="" type="" />
+      </video>
+      <iframe src="" frameborder="0"></iframe>
+      <a href="https://vtc.edu.vn">VTC click here</a> //anchor
+
+      <form action="https://www.google.com.vn/search" method="get">
+        <input type="search" name="q" />
+        <input type="submit" value="GoogleSearch" />
+      </form>
+
+      <button id="red">red</button>
+      <button id="green">green</button>
+      <button id="blue">blue</button>
+    </div>
+    <input
+      class="input"
+      type="text"
+      autocomplete="off"
+      autofocus
+      placeholder="Query"
+    />
+    <ul class="ul"></ul>
+
+    <p class="p"></p>
+
+    <script>
+      let body = document.querySelector(".body");
+      document.querySelector("#red").addEventListener("click", () => {
+        body.style.backgroundColor = "red";
+      });
+      document.querySelector("#green").addEventListener("click", () => {
+        body.style.backgroundColor = "green";
+      });
+      document.querySelector("#blue").addEventListener("click", () => {
+        body.style.backgroundColor = "blue";
+      });
+
+      function blink() {
+        if (body.style.visibility == "hidden") {
+          body.style.visibility = "visible";
+        } else {
+          body.style.visibility = "hidden";
+        }
+      }
+      
+      window.setInterval(blink, 500);
+
+      const arr = ["apple", "banana", "cherry", "date"];
+
+      let input = document.querySelector(".input");
+      input.addEventListener("keyup", () => {
+        let html = "";
+        if (input.value) {
+          for (word of arr) {
+            if (word.startsWith(input.value)) {
+              html += `<li>${word}</li>`;
+            }
+          }
+        }
+        document.querySelector(".ul").innerHTML = html;
+      });
+
+      navigator.geolocation.getCurrentPosition((pos)=>{
+        document.querySelector(".p").innerHTML=`${pos.coords.latitude}, ${pos.coords.longitude}`;
+      })
+    </script>
+  </body>
+</html>
